@@ -1,0 +1,11 @@
+node_modules
+dist
+babel.config.js
+metro.config.js
+jestSetupFile.js
+jestResolver.js
+/e2e/environment.js
+
+# prebuilds
+android
+ios

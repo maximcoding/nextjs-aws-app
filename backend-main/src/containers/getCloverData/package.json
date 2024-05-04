@@ -1,0 +1,21 @@
+{
+  "name": "@containers/get-clover-data",
+  "main": "index.ts",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:bundle": "esbuild index.ts --outdir='../../../containersDist/getCloverData/' --bundle --platform=node --target=es2022 --loader:.ts=ts",
+    "build:docker": "cp Dockerfile ../../../containersDist/getCloverData/",
+    "build:prisma": "cp ../../utils/prisma/schema.prisma ../../../containersDist/getCloverData/; cp ../../../node_modules/prisma/libquery_engine-linux-musl-openssl-3.0.x.so.node ../../../containersDist/getCloverData/",
+    "build": "npm run build:bundle; npm run build:docker; npm run build:prisma",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/clover-client": "*",
+    "@utils/prisma": "*",
+    "@utils/consumer-helpers": "*",
+    "@utils/dynamo-db-client": "*",
+    "@utils/order-helpers": "*"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/trigger-handle-square-notification",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/square-client": "src/utils/*"
+  }
+}

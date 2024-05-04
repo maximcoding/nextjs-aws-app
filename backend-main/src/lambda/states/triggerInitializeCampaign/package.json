@@ -1,0 +1,10 @@
+{
+  "name": "@lambda/trigger-initialize-campaign",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts",
+    "test": "jest"
+  }
+}

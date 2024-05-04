@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/clover-get-merchant",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/currency-utils": "*"
+  }
+}

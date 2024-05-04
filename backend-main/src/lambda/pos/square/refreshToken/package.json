@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/refresh-token",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/square-client": "src/utils/*"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@lambda/get-social",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/prisma": "src/utils/*"
+  },
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  }
+}

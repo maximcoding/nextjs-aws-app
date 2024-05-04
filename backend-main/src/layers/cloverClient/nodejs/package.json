@@ -1,0 +1,15 @@
+{
+  "name": "@layers/clover-client",
+  "main": "cloveClient.ts",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild cloverClient.ts --outdir='../../../../layersDist/cloverClient/nodejs/' --bundle --platform=node --target=es2022 --loader:.ts=ts",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/ssm-provider": "src/utils/*",
+    "@utils/clover-client": "src/utils/*"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@lambda/get-merchant",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/square-client": "*",
+    "@utils/currency-utils": "*"
+  }
+}

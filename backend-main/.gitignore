@@ -1,0 +1,50 @@
+# Node
+node_modules
+/.pnp
+.pnp.js
+*.log
+.nvm
+npm-debug.log
+yarn-error.log
+yarn.lock
+
+# AWS
+cdk.out
+dist
+layersDist
+containersDist
+
+# dotenv environment variables file
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Thumbnails
+._*
+
+# OS X
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Visual studio
+.vscode
+.vs
+
+# testing
+/coverage
+
+# production
+/build
+
+yarn-debug.log*
+
+# lambda hash
+*.hash
+
+.turbo
+
+# local mongodb key
+/test/mongoUtils/mongodb.key

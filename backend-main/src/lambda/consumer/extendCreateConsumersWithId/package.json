@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/extend-create-consumers-with-id",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/consumer-helpers": "src/utils/*"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@lambda/get-latest-social-content-for-group",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/facebook-client": "src/utils/*"
+  },
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch"
+  }
+}

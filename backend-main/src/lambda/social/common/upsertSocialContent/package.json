@@ -1,0 +1,12 @@
+{
+  "name": "@lambda/upsert-social-content",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "dependencies": {
+    "@utils/prisma": "*"
+  }
+}

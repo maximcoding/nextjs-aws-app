@@ -1,0 +1,42 @@
+name: Test workflow
+on: [push]
+env:
+  AWS_ACCESS_KEY_ID: AWS_ACCESS_KEY_ID
+  AWS_SECRET_ACCESS_KEY: AWS_SECRET_ACCESS_KEY
+  AWS_DEFAULT_REGION: us-west-2
+  NODE_OPTIONS: "--max_old_space_size=4096"
+jobs:
+  tests:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 16.x
+          cache: npm
+
+      - name: Cache node modules
+        uses: actions/cache@v3
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+      - name: Start Docker
+        run: npm run test:setup
+
+      - name: Install dependencies
+        run: npm i turbo && npm ci --package-lock=false
+
+      - name: Generate Schema
+        run: npm run generate
+
+      - name: Lint code
+        run: npm run lint
+
+      - name: Test code
+        run: npm run test:execute
+
+      - name: Shutdown Docker
+        run: npm run test:teardown

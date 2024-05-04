@@ -1,0 +1,89 @@
+{
+  "expo": {
+    "name": "Rulrr",
+    "slug": "rulrrmobilefrontend",
+    "owner": "rulrr",
+    "privacy": "unlisted",
+    "scheme": "rulrr",
+    "version": "0.0.33",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/rulrr-splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#3FD3F1"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.rulrr.rulrr",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSCameraUsageDescription": "Access to your camera allows you to scan your card when adding a payment method"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png"
+      },
+      "package": "com.rulrr.rulrr",
+      "softwareKeyboardLayoutMode": "pan"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "d51c9459-708f-4f6e-b2e5-24de6ec5a782"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/d51c9459-708f-4f6e-b2e5-24de6ec5a782"
+    },
+    "plugins": [
+      [
+        "@config-plugins/detox",
+        {
+          "subdomains": "*"
+        }
+      ],
+      [
+        "@stripe/stripe-react-native",
+        {
+          "enableGooglePay": false
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "Allow this app to collect app-related data that can be used for tracking you or your device."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 33,
+            "targetSdkVersion": 33,
+            "buildToolsVersion": "33.0.1",
+            "kotlinVersion": "1.8.0"
+          }
+        }
+      ],
+      [
+        "react-native-appsflyer",
+        {
+          "shouldUseStrictMode": true
+        }
+      ],
+      ["expo-localization"]
+    ]
+  }
+}

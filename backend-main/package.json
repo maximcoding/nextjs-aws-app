@@ -1,0 +1,74 @@
+{
+  "name": "rulrr-api",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "rulrr-api": "bin/app.ts"
+  },
+  "scripts": {
+    "build": "npx turbo build && tsc",
+    "test": "npm run test:setup && npm run test:execute ; npm run test:teardown",
+    "test:setup": "bash ./test/setup_tests.sh",
+    "test:execute": "dotenv -e ./src/utils/prisma/.env.test jest -- --runInBand --silent --verbose",
+    "test:teardown": "docker-compose down --volumes",
+    "test:watch": "npm run test:setup && dotenv -e ./src/utils/prisma/.env.test -- jest --watch --runInBand ; npm run test:teardown",
+    "cdk": "cdk",
+    "deployDevWest2": "npm run build && ENV=DEV_WEST_2 cdk deploy --all",
+    "deployDevEast1": "npm run build && ENV=DEV_EAST_1 cdk deploy --all",
+    "deployDevCentral1": "npm run build && ENV=DEV_CENTRAL_1 cdk deploy --all",
+    "deployProdWest1": "npm run build && ENV=PROD_WEST_1 cdk deploy --all",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts",
+    "postinstall": "npx simple-git-hooks",
+    "generate": "npx prisma generate --schema ./src/utils/prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.102",
+    "@types/jest": "^27.5.2",
+    "@types/lodash": "^4.14.186",
+    "@types/node": "10.17.27",
+    "@types/prettier": "2.6.0",
+    "@typescript-eslint/eslint-plugin": "^5.35.1",
+    "@typescript-eslint/parser": "^5.35.1",
+    "aws-cdk": "2.72.1",
+    "dotenv-cli": "^6.0.0",
+    "esbuild": "0.15.18",
+    "eslint": "^8.22.0",
+    "glob": "^8.0.3",
+    "jest": "^29.3.1",
+    "prettier": "^2.7.1",
+    "simple-git-hooks": "^2.8.0",
+    "ts-jest": "^29.0.3",
+    "ts-node": "^10.9.1",
+    "turbo": "^1.6.1",
+    "typescript": "^4.8.4"
+  },
+  "dependencies": {
+    "@aws-cdk/aws-amplify-alpha": "^2.72.1-alpha.0",
+    "@aws-sdk/client-s3": "^3.331.0",
+    "@aws-sdk/client-sfn": "^3.229.0",
+    "@aws-sdk/s3-request-presigner": "^3.331.0",
+    "@types/glob": "^8.0.0",
+    "aws-cdk-lib": "2.72.1",
+    "aws-sdk": "2.1270.0",
+    "bson-objectid": "^2.0.3",
+    "constructs": "^10.0.0",
+    "date-fns": "2.29.3",
+    "device-detector-js": "^3.0.3",
+    "lodash": "4.17.21",
+    "map-values-deep": "^1.0.2",
+    "source-map-support": "^0.5.21",
+    "stripe": "^10.17.0",
+    "zod": "3.20.2"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npm run lint",
+    "pre-push": "npm run build && npm run lint && npm run test"
+  },
+  "workspaces": [
+    "src/lambda/**/*",
+    "src/utils/*",
+    "src/layers/**/*",
+    "src/containers/**/*"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/get-store-by",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/prisma": "src/utils/*"
+  }
+}

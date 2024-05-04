@@ -1,0 +1,14 @@
+{
+  "name": "@lambda/get-integration-token-status",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/prisma": "src/utils/*",
+    "@utils/s3-client": "@utils/s3-client",
+    "@utils/ssm-provider": "src/utils/*"
+  }
+}

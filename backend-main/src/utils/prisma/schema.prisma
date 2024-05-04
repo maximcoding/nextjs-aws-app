@@ -1,0 +1,317 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["rhel-openssl-1.0.x", "native", "linux-musl-openssl-3.0.x"]
+}
+
+enum UserStatus {
+  active
+  deleted
+}
+
+model User {
+  id            String     @id @default(auto()) @map("_id") @db.ObjectId
+  cognitoId     String     @unique
+  username      String?
+  firstName     String?
+  lastName      String?
+  email         String
+  phoneNumber   String?
+  dialingCode   String?
+  status        UserStatus @default(active)
+  termsAccepted Boolean    @default(false)
+  groups        Group[]
+  stripeId      String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  countryCode   String?
+}
+
+model CsrpCode {
+  id      String @id @default(auto()) @map("_id") @db.ObjectId
+  userId  String @db.ObjectId
+  payload Json?
+}
+
+model Group {
+  id                  String    @id @default(auto()) @map("_id") @db.ObjectId
+  owner               User      @relation(fields: [ownerId], references: [id])
+  ownerId             String    @db.ObjectId
+  businessName        String?
+  socials             Social[]
+  stores              Store[]
+  content             Content[]
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  avatarUrl           String?
+  deleted             Boolean   @default(false)
+  partiallyIntegrated Boolean?
+}
+
+enum SocialType {
+  facebook
+  instagram
+}
+
+type Social {
+  id          String      @db.ObjectId
+  type        SocialType
+  accessToken String
+  socialData  SocialData?
+  createdAt   DateTime    @default(now())
+}
+
+type SocialData {
+  fbUserId  String?
+  pageToken String?
+  pageId    String?
+  pageName  String?
+  igUserId  String?
+}
+
+model Content {
+  id         String      @id @default(auto()) @map("_id") @db.ObjectId
+  remoteId   String
+  image      String?
+  video      String?
+  message    String?
+  link       String
+  socialType SocialType
+  socialData SocialData?
+  group      Group       @relation(fields: [groupId], references: [id])
+  groupId    String      @db.ObjectId
+  createTime DateTime
+  updateTime DateTime
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  Ad         Ad[]
+}
+
+model Store {
+  id                  String          @id @default(auto()) @map("_id") @db.ObjectId
+  name                String?
+  phoneNumber         String?
+  currency            String
+  address             Address?
+  campaigns           Campaign[]
+  country             String?
+  pos                 Pos?
+  group               Group           @relation(fields: [groupId], references: [id])
+  groupId             String          @db.ObjectId
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  orders              Order[]
+  audiences           StoreAudience[]
+  conversionThreshold String          @default("30")
+  deleted             Boolean         @default(false)
+}
+
+type CampaignCommitment {
+  adViews   String
+  customers String
+}
+
+model Campaign {
+  id                 String              @id @default(auto()) @map("_id") @db.ObjectId
+  remoteId           String?
+  name               String
+  budget             String
+  store              Store               @relation(fields: [storeId], references: [id])
+  storeId            String              @db.ObjectId
+  status             CampaignStatus
+  paymentId          String?
+  paymentStatus      PaymentStatus
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  adSets             AdSet[]
+  campaignCommitment CampaignCommitment?
+}
+
+enum CampaignStatus {
+  active
+  paused
+  processing
+}
+
+enum PaymentStatus {
+  incomplete
+  done
+  failed
+}
+
+model AdSet {
+  id                 String           @id @default(auto()) @map("_id") @db.ObjectId
+  remoteId           String
+  content            Ad[]
+  newContentIds      String[]         @db.ObjectId
+  sharedAudiences    SharedAudience[] @relation(fields: [sharedAudiencesIds], references: [id])
+  sharedAudiencesIds String[]         @db.ObjectId
+  storeAudiences     StoreAudience[]  @relation(fields: [storeAudiencesIds], references: [id])
+  storeAudiencesIds  String[]         @db.ObjectId
+  campaignId         String           @db.ObjectId
+  campaign           Campaign         @relation(fields: [campaignId], references: [id])
+  adSetType          AdSetType
+}
+
+enum AdSetType {
+  returning
+  new
+}
+
+model Ad {
+  id         String  @id @default(auto()) @map("_id") @db.ObjectId
+  contentId  String  @db.ObjectId
+  content    Content @relation(fields: [contentId], references: [id])
+  remoteId   String
+  socialData Json?
+  adSetId    String  @db.ObjectId
+  adSet      AdSet   @relation(fields: [adSetId], references: [id])
+}
+
+// "Global" audiences used by multiple groups and store
+model SharedAudience {
+  id                String                @id @default(auto()) @map("_id") @db.ObjectId
+  name              String
+  filterType        AudienceFilterType
+  filterValue       String
+  integrations      AudienceIntegration[]
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+  audienceUpdatedAt DateTime?
+  adSets            AdSet[]               @relation(fields: [adSetsIds], references: [id])
+  adSetsIds         String[]              @db.ObjectId
+}
+
+// Audiences containing only consumers that made a purchase in the store
+model StoreAudience {
+  id                String                @id @default(auto()) @map("_id") @db.ObjectId
+  name              String
+  storeId           String                @db.ObjectId
+  store             Store?                @relation(fields: [storeId], references: [id])
+  integrations      AudienceIntegration[]
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+  audienceUpdatedAt DateTime?
+  adSets            AdSet[]               @relation(fields: [adSetsIds], references: [id])
+  adSetsIds         String[]              @db.ObjectId
+}
+
+enum AudienceFilterType {
+  state
+  country
+}
+
+type AudienceIntegration {
+  type     AudienceIntegrationType
+  remoteId String
+}
+
+enum AudienceIntegrationType {
+  facebook
+}
+
+type Address {
+  addressLine String?
+  city        String?
+  state       String?
+  postalCode  String?
+  country     String?
+  timeZone    String?
+}
+
+enum PosStatus {
+  active
+  inactive
+}
+
+type Pos {
+  type                String
+  status              PosStatus
+  posData             PosData?
+  isManuallyConnected Boolean   @default(false)
+}
+
+type PosData {
+  accessToken   String?
+  expiresAt     DateTime?
+  tokenType     String?
+  merchantId    String?
+  locationId    String?
+  refreshToken  String?
+  greenInvoices Boolean?  @default(false)
+}
+
+type ConsumerPastValue {
+  phoneNumber         String?
+  email               String?
+  firstName           String?
+  lastName            String?
+  lastPurchaseAddress Address?
+}
+
+type ImportData {
+  posType  String
+  remoteId String
+}
+
+model Consumer {
+  id                  String              @id @default(auto()) @map("_id") @db.ObjectId
+  phoneNumber         String?
+  email               String?
+  firstName           String?
+  lastName            String?
+  unspecified         Boolean
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  orders              Order[]
+  pastValues          ConsumerPastValue[]
+  lastPurchaseAddress Address?
+  importData          ImportData[]
+
+  @@unique([email, phoneNumber], name: "consumerIdentifier")
+}
+
+model Order {
+  id         String          @id @default(auto()) @map("_id") @db.ObjectId
+  remoteId   String?
+  posType    String
+  createTime DateTime
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  store      Store           @relation(fields: [storeId], references: [id])
+  storeId    String          @db.ObjectId
+  consumer   Consumer?       @relation(fields: [consumerId], references: [id])
+  consumerId String?         @db.ObjectId
+  price      String
+  conversion OrderConversion
+  currency   String
+}
+
+enum OrderConversion {
+  organic
+  new
+  returning
+  anonymous
+}
+
+model PosIntegrationToken {
+  id             String                    @id @default(auto()) @map("_id") @db.ObjectId
+  token          String
+  status         PosIntegrationTokenStatus
+  clientId       String
+  expiration     DateTime
+  greenInvoices  Boolean
+  groupId        String?                   @db.ObjectId
+  tokenExchanged Boolean
+  storeId        String?                   @db.ObjectId
+}
+
+enum PosIntegrationTokenStatus {
+  pending
+  finished
+  cancelled
+}

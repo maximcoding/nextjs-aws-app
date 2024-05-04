@@ -1,0 +1,14 @@
+{
+  "name": "@utils/square-client",
+  "main": "index.ts",
+  "types": "index.ts",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "square": "^25.1.0"
+  }
+}

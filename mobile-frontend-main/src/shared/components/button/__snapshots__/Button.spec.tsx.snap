@@ -1,0 +1,481 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Button component snapshot test renders correctly as a floating button 1`] = `
+<View
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": false,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onBlur={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    [
+      {
+        "alignItems": "center",
+        "borderRadius": 30,
+        "height": 50,
+        "justifyContent": "center",
+      },
+      {
+        "backgroundColor": "#3FD3F1",
+      },
+      {
+        "backgroundColor": "#3FD3F1",
+        "opacity": 1,
+      },
+      {},
+      {
+        "marginHorizontal": 24,
+        "position": "absolute",
+        "width": 702,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "display": "flex",
+        "flexDirection": "row",
+        "gap": 5,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Poppins-Medium",
+            "fontSize": 14,
+          },
+          {
+            "color": "#FFFFFF",
+          },
+          {},
+          undefined,
+        ]
+      }
+    >
+      Floating Button
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`Button component snapshot test renders correctly when disabled 1`] = `
+<View
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": true,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onBlur={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    [
+      {
+        "alignItems": "center",
+        "borderRadius": 30,
+        "height": 50,
+        "justifyContent": "center",
+      },
+      {
+        "backgroundColor": "#3FD3F1",
+      },
+      {
+        "backgroundColor": "#3FD3F1",
+        "opacity": 1,
+      },
+      {
+        "backgroundColor": "#959595",
+        "borderWidth": 0,
+      },
+      null,
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "display": "flex",
+        "flexDirection": "row",
+        "gap": 5,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Poppins-Medium",
+            "fontSize": 14,
+          },
+          {
+            "color": "#FFFFFF",
+          },
+          {
+            "color": "#FFFFFF",
+          },
+          undefined,
+        ]
+      }
+    >
+      Disabled Button
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`Button component snapshot test renders correctly when loading 1`] = `
+<View
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": true,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onBlur={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    [
+      {
+        "alignItems": "center",
+        "borderRadius": 30,
+        "height": 50,
+        "justifyContent": "center",
+      },
+      {
+        "backgroundColor": "#3FD3F1",
+      },
+      {
+        "backgroundColor": "#3FD3F1",
+        "opacity": 1,
+      },
+      {},
+      null,
+      undefined,
+    ]
+  }
+>
+  <ActivityIndicator
+    color="#FFFFFF"
+    testID="ActivityIndicator"
+  />
+</View>
+`;
+
+exports[`Button component snapshot test renders correctly with default props 1`] = `
+<View
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": false,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onBlur={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    [
+      {
+        "alignItems": "center",
+        "borderRadius": 30,
+        "height": 50,
+        "justifyContent": "center",
+      },
+      {
+        "backgroundColor": "#3FD3F1",
+      },
+      {
+        "backgroundColor": "#3FD3F1",
+        "opacity": 1,
+      },
+      {},
+      null,
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "display": "flex",
+        "flexDirection": "row",
+        "gap": 5,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Poppins-Medium",
+            "fontSize": 14,
+          },
+          {
+            "color": "#FFFFFF",
+          },
+          {},
+          undefined,
+        ]
+      }
+    >
+      Default Button
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`Button component snapshot test renders correctly with secondary type 1`] = `
+<View
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": false,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onBlur={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    [
+      {
+        "alignItems": "center",
+        "borderRadius": 30,
+        "height": 50,
+        "justifyContent": "center",
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "borderColor": "#3FD3F1",
+        "borderWidth": 1.5,
+      },
+      {
+        "backgroundColor": "#FFFFFF",
+        "opacity": 1,
+      },
+      {},
+      null,
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "display": "flex",
+        "flexDirection": "row",
+        "gap": 5,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Poppins-Medium",
+            "fontSize": 14,
+          },
+          {
+            "color": "#3FD3F1",
+          },
+          {},
+          undefined,
+        ]
+      }
+    >
+      Secondary Button
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`Button component snapshot test renders correctly with warning type 1`] = `
+<View
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": false,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  onBlur={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  style={
+    [
+      {
+        "alignItems": "center",
+        "borderRadius": 30,
+        "height": 50,
+        "justifyContent": "center",
+      },
+      {
+        "backgroundColor": "#FF3535",
+      },
+      {
+        "backgroundColor": "#FF3535",
+        "opacity": 1,
+      },
+      {},
+      null,
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "display": "flex",
+        "flexDirection": "row",
+        "gap": 5,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "fontFamily": "Poppins-Medium",
+            "fontSize": 14,
+          },
+          {
+            "color": "#FFFFFF",
+          },
+          {},
+          undefined,
+        ]
+      }
+    >
+      Warning Button
+    </Text>
+  </View>
+</View>
+`;

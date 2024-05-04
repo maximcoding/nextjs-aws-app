@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="39" height="39"
+  viewBox="0 0 38.664 38.667">
+  <defs>
+    <filter id="store-Bold_1_" x="0" y="0" width="39" height="39" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2" input="SourceAlpha" />
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feFlood flood-opacity="0.149" />
+      <feComposite operator="in" in2="blur" />
+      <feComposite in="SourceGraphic" />
+    </filter>
+  </defs>
+  <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#store-Bold_1_)">
+    <path id="store-Bold_1_2" data-name="store-Bold_1_"
+      d="M663.666,1901.336a1.347,1.347,0,0,0-.068-.424l-1.451-4.353a6.658,6.658,0,0,0-6.324-4.559H644.845a6.657,6.657,0,0,0-6.324,4.559l-1.451,4.353a1.351,1.351,0,0,0-.068.424,5.306,5.306,0,0,0,1.333,3.488v8.509a5.339,5.339,0,0,0,5.333,5.333h5.369v-5.333a1.333,1.333,0,0,1,2.667,0v5.333H657a5.339,5.339,0,0,0,5.333-5.333v-8.509A5.305,5.305,0,0,0,663.666,1901.336ZM657,1916h-2.631v-2.667a4,4,0,0,0-8,0V1916h-2.7a2.669,2.669,0,0,1-2.667-2.667v-6.853a5.209,5.209,0,0,0,1.32.187,5.85,5.85,0,0,0,4.007-1.628,5.741,5.741,0,0,0,8.011,0,5.856,5.856,0,0,0,4.008,1.628,5.209,5.209,0,0,0,1.32-.187v6.853A2.667,2.667,0,0,1,657,1916Z"
+      transform="translate(-633 -1888)" />
+  </g>
+</svg>

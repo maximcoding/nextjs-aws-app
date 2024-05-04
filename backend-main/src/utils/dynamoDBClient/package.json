@@ -1,0 +1,11 @@
+{
+  "name": "@utils/dynamo-db-client",
+  "main": "index.ts",
+  "types": "index.ts",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  }
+}

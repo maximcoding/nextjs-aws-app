@@ -1,0 +1,16 @@
+{
+  "name": "@lambda/legacy-pos-create-order",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/prisma": "*",
+    "@utils/consumer-helpers": "*",
+    "@utils/order-helpers": "*",
+    "@utils/dynamo-db-client": "*",
+    "@utils/phone-number-utils": "*"
+  }
+}

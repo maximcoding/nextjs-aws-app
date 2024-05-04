@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/connect-to-facebook-business",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/facebook-client": "src/utils/*"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@s3/save-avatar-from-url",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/http-client": "@utils/http-client",
+    "@utils/s3-client": "@utils/s3-client"
+  }
+}

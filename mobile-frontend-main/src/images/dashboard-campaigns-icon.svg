@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="39" height="39"
+  viewBox="0 0 39.334 44.611">
+  <defs>
+    <filter id="flag-Bold_1_" x="0" y="0" width="39" height="39" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2" input="SourceAlpha" />
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feFlood flood-opacity="0.149" />
+      <feComposite operator="in" in2="blur" />
+      <feComposite in="SourceGraphic" />
+    </filter>
+  </defs>
+  <g id="flag-Bold_1_2" data-name="flag-Bold_1_" transform="translate(7 7)">
+    <g transform="matrix(1, 0, 0, 1, -7, -7)" filter="url(#flag-Bold_1_)">
+      <path id="flag-Bold_1_3" data-name="flag-Bold_1_"
+        d="M512.789,1757.929a1.341,1.341,0,0,1,0-1.193l3.4-6.807A1.333,1.333,0,0,0,515,1748H501.667a6.674,6.674,0,0,0-6.667,6.667v18.611a1.333,1.333,0,0,0,2.667,0v-6.611H515a1.335,1.335,0,0,0,1.193-1.931Z"
+        transform="translate(-488 -1741)" />
+    </g>
+  </g>
+</svg>

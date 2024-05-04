@@ -1,0 +1,16 @@
+{
+  "name": "@utils/phone-number-utils",
+  "main": "index.ts",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "google-libphonenumber": "^3.2.32"
+  },
+  "devDependencies": {
+    "@types/google-libphonenumber": "^7.4.23"
+  }
+}

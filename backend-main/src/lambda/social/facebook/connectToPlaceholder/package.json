@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/custom-integration",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/facebook-client": "src/utils/*"
+  }
+}

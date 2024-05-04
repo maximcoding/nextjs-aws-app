@@ -1,0 +1,15 @@
+{
+  "name": "@layers/crypto-utils",
+  "main": "cryptoUtils.ts",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild cryptoUtils.ts --outdir='../../../../layersDist/cryptoUtils/nodejs/' --bundle --platform=node --target=es2022 --loader:.ts=ts",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/ssm-provider": "src/utils/*",
+    "@utils/crypto-utils": "src/utils/*"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@lambda/create-legacy-store",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/prisma": "*",
+    "@utils/s3-client": "*",
+    "@utils/ssm-provider": "*"
+  }
+}

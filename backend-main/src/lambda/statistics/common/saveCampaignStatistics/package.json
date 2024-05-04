@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/save-campaign-statistics",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/dynamo-db-client": "src/utils/*"
+  }
+}

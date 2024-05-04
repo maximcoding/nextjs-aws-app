@@ -1,0 +1,21 @@
+{
+  "name": "@containers/process-legacy-pos-customers",
+  "main": "index.ts",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:bundle": "esbuild index.ts --outdir='../../../containersDist/processLegacyPosCustomers/' --bundle --platform=node --target=es2022 --loader:.ts=ts",
+    "build:docker": "cp Dockerfile ../../../containersDist/processLegacyPosCustomers/",
+    "build:prisma": "cp ../../utils/prisma/schema.prisma ../../../containersDist/processLegacyPosCustomers/; cp ../../../node_modules/prisma/libquery_engine-linux-musl-openssl-3.0.x.so.node ../../../containersDist/processLegacyPosCustomers/",
+    "build": "npm run build:bundle; npm run build:docker; npm run build:prisma",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/prisma": "*",
+    "@utils/consumer-helpers": "*",
+    "@utils/dynamo-db-client": "*",
+    "@utils/s3-client": "*",
+    "@utils/phone-number-utils": "*"
+  }
+}

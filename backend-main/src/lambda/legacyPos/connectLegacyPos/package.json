@@ -1,0 +1,13 @@
+{
+  "name": "@lambda/connect-legacy-pos",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/prisma": "src/utils/*",
+    "@utils/errors": "src/utils/*"
+  }
+}

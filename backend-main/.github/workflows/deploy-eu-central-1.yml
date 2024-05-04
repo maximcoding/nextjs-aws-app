@@ -1,0 +1,10 @@
+name: deploy-eu-central-1
+on:
+  workflow_dispatch: {}
+jobs:
+  deploy-eu-central-1:
+    uses: ./.github/workflows/reusable-deploy.yml
+    with:
+      AWS_REGION: "eu-central-1"
+      ENV: "DEV_CENTRAL_1"
+    secrets: inherit

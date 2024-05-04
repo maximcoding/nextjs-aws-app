@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/trigger-add-facebook-token",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/step-functions": "src/utils/*"
+  }
+}

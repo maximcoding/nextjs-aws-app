@@ -1,0 +1,12 @@
+{
+  "name": "@lambda/trigger-process-legacy-pos-customers",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/step-functions": "src/utils/*"
+  }
+}

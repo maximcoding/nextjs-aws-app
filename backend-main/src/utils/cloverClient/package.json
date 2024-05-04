@@ -1,0 +1,14 @@
+{
+  "name": "@utils/clover-client",
+  "main": "index.ts",
+  "types": "index.ts",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/http-client": "src/utils/*"
+  }
+}

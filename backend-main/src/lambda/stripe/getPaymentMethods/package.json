@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/get-stripe-payment-methods",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/stripe-client": "src/utils/*"
+  }
+}

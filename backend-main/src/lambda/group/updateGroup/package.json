@@ -1,0 +1,13 @@
+{
+  "name": "@lambda/update-group",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@utils/prisma": "src/utils/*"
+  }
+}

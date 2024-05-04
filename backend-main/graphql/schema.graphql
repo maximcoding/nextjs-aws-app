@@ -1,0 +1,409 @@
+type Query {
+  getProfile: User @aws_cognito_user_pools(cognito_groups: ["user"])
+  getSocialContent(
+    groupId: ID!
+    fbNextUrl: String
+    igNextUrl: String
+  ): SocialContentResponse! @aws_cognito_user_pools(cognito_groups: ["user"])
+  getSquareStoresLocations(storeId: ID!): [SquareStoreLocation]
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  getStores(groupId: ID!): [Store]
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  getBudgetOptions: BudgetOptions
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  getPaymentMethods(stripeId: ID!): [PaymentMethod]
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  getCampaigns(groupId: ID!): [Campaign]
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  getStoreLocation(storeId: ID!): StoreLocation
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  getStoreStatistics(storeId: ID!): [CampaignStatistic]
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  getGroupStatistics(groupId: ID!): [CampaignStatistic]
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  getSocialPages(groupId: ID!, socialId: ID!): [SocialPage]
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  getCampaignCommitmentOptions: CampaignCommitmentOptions
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  getCampaignContent(campaignId: ID!): [SocialContent]
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  getPosConfig(countryCode: String!): [PosConfig]
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  getPosLegacyIntegration(clientId: String!): PosLegacyIntegration
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+}
+
+type Mutation {
+  updateProfile(updateUser: UpdateUser!): User
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  addFacebookToken(accessToken: String!, userId: ID!, groupId: ID): Group
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  addInstagramToken(accessToken: String!, userId: ID!, groupId: ID): Group
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  createCampaign(
+    campaignName: String!
+    storeId: ID!
+    groupId: ID!
+    contentRemoteIds: [String]!
+    paymentMethodId: String!
+    priceId: String!
+    adViewsCommitment: String
+    customersCommitment: String
+    partiallyIntegrated: Boolean
+  ): CreateCampaignResponse @aws_cognito_user_pools(cognito_groups: ["user"])
+  # Deprecated with RUL-40 (v0.0.23)
+  updatePosLocationId(storeId: ID!, locationId: ID!): POS
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  updateStoreLocationId(storeId: ID!, locationId: ID!): Store
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  # Deprecated in v0.0.19
+  createSquareCsrpCode(groupId: ID!, storeId: ID): CsrpCode
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  createCsrpCode(groupId: ID!, storeId: ID): CsrpCode
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  manualAddStore(storeData: AddStore!): Store
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  setupStripeIntent: SetupStripeIntent
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  pauseCampaign(campaignId: ID!): PauseCampaignResponse
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  deleteUser: DeleteUserResponse
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  setSocialPage(
+    groupId: ID!
+    socialId: ID!
+    pageId: ID!
+    customIntegration: Boolean
+  ): Group @aws_cognito_user_pools(cognito_groups: ["user"])
+  updateCampaignContent(
+    campaignId: ID!
+    groupId: ID!
+    contentRemoteIds: [String]!
+  ): [SocialContent] @aws_cognito_user_pools(cognito_groups: ["user"])
+  updateCampaignBudget(campaignId: ID!, priceId: String!): Campaign
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  deleteStore(storeId: ID!): DeleteUserResponse
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  connectLegacyPos(
+    clientId: String!
+    token: String!
+    greenInvoices: Boolean!
+    groupId: String
+    storeId: String
+  ): ConnectLegacyPosResponse @aws_cognito_user_pools(cognito_groups: ["user"])
+  updateGroup(update: UpdateGroup!, id: ID!): Group
+    @aws_cognito_user_pools(cognito_groups: ["user"])
+  deleteGroup(id: ID!): Group @aws_cognito_user_pools(cognito_groups: ["user"])
+}
+
+type User @aws_cognito_user_pools {
+  id: ID!
+  cognitoId: ID!
+  firstName: String!
+  lastName: String!
+  email: String!
+  phoneNumber: String
+  dialingCode: String
+  status: UserStatus
+  createdAt: String
+  updatedAt: String
+  termsAccepted: Boolean
+  stripeId: String
+  groups: [Group]
+  countryCode: String
+}
+
+type Group @aws_cognito_user_pools {
+  id: ID!
+  businessName: String
+  socials: [Social]
+  avatarUrl: String
+  stores: [Store]
+  partiallyIntegrated: Boolean
+}
+
+type SocialContentResponse @aws_cognito_user_pools {
+  content: [SocialContent]
+  fbNextUrl: String
+  igNextUrl: String
+}
+
+type SocialContent @aws_cognito_user_pools {
+  id: ID
+  remoteId: String!
+  message: String
+  link: String
+  image: String
+  video: String
+  createTime: String!
+  updateTime: String!
+  socialType: SocialType!
+}
+
+type SocialData @aws_cognito_user_pools {
+  pageId: String
+  pageName: String
+}
+
+type Social @aws_cognito_user_pools {
+  id: String!
+  type: SocialType!
+  socialData: SocialData
+  createdAt: String!
+}
+
+type Campaign @aws_cognito_user_pools {
+  id: ID!
+  name: String!
+  budget: String!
+  status: CampaignStatus!
+  adSets: [AdSet]
+  storeId: ID!
+}
+
+type Ad @aws_cognito_user_pools {
+  id: ID!
+  remoteId: String!
+  contentId: String!
+}
+
+type AdSet @aws_cognito_user_pools {
+  id: ID!
+  content: [Ad]
+}
+
+type CampaignStatistic @aws_cognito_user_pools {
+  storeId: ID!
+  campaignId: ID!
+  adSetsStatistics: [AdSetStatistics]
+}
+
+type RangeSummary @aws_cognito_user_pools {
+  rangeType: String!
+  currentScope: SocialSummary!
+  previousScope: SocialSummary
+}
+
+type SocialSummary @aws_cognito_user_pools {
+  reach: Float!
+  reactions: Float!
+  adViews: Float!
+}
+
+type AdSetStatistics @aws_cognito_user_pools {
+  adSetId: ID!
+  adSetType: AdSetType!
+  statistics: [Statistic]
+  summaries: [RangeSummary]
+}
+
+type Statistic @aws_cognito_user_pools {
+  createdForDay: String!
+  social: [SocialStatistic]
+  revenue: Float!
+  conversion: Float!
+  customerBase: Float!
+}
+
+type SocialStatistic @aws_cognito_user_pools {
+  reach: Float!
+  reactions: Float!
+  adViews: Float!
+  platform: String
+  platforms: [AudienceStatistic]
+  genders: [AudienceStatistic]
+  ages: [AudienceStatistic]
+  budgetSpent: Float!
+}
+
+type AudienceStatistic @aws_cognito_user_pools {
+  name: String!
+  amount: Float!
+}
+
+type StripeSubscription @aws_cognito_user_pools {
+  subscriptionId: ID!
+  # only when card requires 3d secure redirects
+  clientSecret: String
+}
+
+type Store @aws_cognito_user_pools {
+  id: ID!
+  name: String
+  address: StoreLocation
+  pos: POS
+  avatar: String
+}
+
+type CsrpCode @aws_cognito_user_pools {
+  code: String!
+}
+
+type POS @aws_cognito_user_pools {
+  type: String!
+  isManuallyConnected: Boolean
+}
+
+type SquareStoreLocation @aws_cognito_user_pools {
+  id: ID!
+  name: String
+  businessName: String
+  address: Address!
+  phoneNumber: String
+}
+
+type Address @aws_cognito_user_pools {
+  address: String
+  locality: String
+  sublocality: String
+  administrativeDistrict: String
+  postalCode: String
+  country: String
+  firstName: String
+  lastName: String
+}
+
+type SetupStripeIntent @aws_cognito_user_pools {
+  ephemeralKey: String!
+  setupIntentKey: String!
+  customerId: String!
+}
+
+type BudgetOptions @aws_cognito_user_pools {
+  serviceFee: String!
+  pricingOptions: [Pricing]
+}
+
+type Pricing @aws_cognito_user_pools {
+  value: String!
+  id: ID!
+}
+
+type PaymentMethod @aws_cognito_user_pools {
+  id: ID!
+  last4: String!
+  brand: String!
+}
+
+type CampaignCommitmentOptions @aws_cognito_user_pools {
+  idealAdFrequency: String!
+  adViewsRate: String!
+}
+
+type CreateCampaignResponse @aws_cognito_user_pools {
+  campaign: Campaign
+  subscription: StripeSubscription
+}
+
+type StoreLocation @aws_cognito_user_pools {
+  addressLine: String
+  city: String
+  state: String
+  postalCode: String
+  country: String
+  timeZone: String
+}
+
+type PauseCampaignResponse @aws_cognito_user_pools {
+  campaignId: ID!
+}
+
+type DeleteUserResponse @aws_cognito_user_pools {
+  deleted: Boolean
+}
+
+type DeleteStoreResponse @aws_cognito_user_pools {
+  deleted: Boolean
+}
+
+type SocialPageAddress @aws_cognito_user_pools {
+  city: String
+  country: String
+  state: String
+  street: String
+}
+
+type SocialPage @aws_cognito_user_pools {
+  pageId: String!
+  pageName: String!
+  address: SocialPageAddress
+}
+
+type PosConfig @aws_cognito_user_pools {
+  key: String!
+  name: String!
+  description: String!
+  icon: String!
+  integrationType: PosIntegrationType!
+  integrationInfo: IntegrationInfo
+}
+
+type IntegrationInfo @aws_cognito_user_pools {
+  steps: [String!]
+  url: String
+}
+
+type Step @aws_cognito_user_pools {
+  en: String
+  hr: String
+  es: String
+  fr: String
+}
+
+type PosLegacyIntegration @aws_cognito_user_pools {
+  clientId: String!
+  type: String!
+  icon: String!
+  greenInvoicesIntegration: Boolean
+}
+
+type ConnectLegacyPosResponse @aws_cognito_user_pools {
+  token: String!
+}
+
+input UpdateUser {
+  firstName: String
+  lastName: String
+  termsAccepted: Boolean
+}
+
+input UpdateGroup {
+  businessName: String
+  avatarUrl: String
+}
+
+input AddStore {
+  groupId: String
+  name: String
+  type: String
+  country: String
+  city: String
+  street: String
+  state: String
+}
+
+enum UserStatus {
+  active
+}
+
+enum SocialType {
+  facebook
+  instagram
+}
+
+enum CampaignStatus {
+  active
+  paused
+  processing
+}
+
+enum AdSetType {
+  new
+  returning
+}
+
+enum PosIntegrationType {
+  manual
+  webhook
+  pushEvent
+}

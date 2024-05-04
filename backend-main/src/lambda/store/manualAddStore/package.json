@@ -1,0 +1,9 @@
+{
+  "name": "@lambda/manual-add-store",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/prisma": "*",
+    "@utils/currency-utils": "*"
+  }
+}

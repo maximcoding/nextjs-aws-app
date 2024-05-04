@@ -1,0 +1,251 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`DotList component renders correctly with a single line of text 1`] = `
+<View
+  style={
+    {
+      "flexDirection": "row",
+    }
+  }
+>
+  <View
+    style={
+      {
+        "alignItems": "flex-start",
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "marginVertical": 10,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "backgroundColor": "#3FD3F1",
+            "borderRadius": 50,
+            "height": 25,
+            "marginBottom": 40,
+            "marginRight": 10,
+            "position": "relative",
+            "width": 25,
+          }
+        }
+      />
+      <Text
+        style={
+          {
+            "fontFamily": "Poppins-Light",
+            "fontSize": 14,
+            "marginBottom": 40,
+          }
+        }
+      >
+        Hello World
+      </Text>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`DotList component renders correctly with empty props 1`] = `
+<View
+  style={
+    {
+      "flexDirection": "row",
+    }
+  }
+>
+  <View
+    style={
+      {
+        "alignItems": "flex-start",
+      }
+    }
+  />
+</View>
+`;
+
+exports[`DotList component renders correctly with multiple lines of text 1`] = `
+<View
+  style={
+    {
+      "flexDirection": "row",
+    }
+  }
+>
+  <View
+    style={
+      {
+        "alignItems": "flex-start",
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "marginVertical": 10,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "backgroundColor": "#3FD3F1",
+            "borderRadius": 50,
+            "height": 25,
+            "marginBottom": 40,
+            "marginRight": 10,
+            "position": "relative",
+            "width": 25,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "height": "50%",
+              "left": "50%",
+              "position": "absolute",
+              "top": "100%",
+              "transform": [
+                {
+                  "translateX": -5,
+                },
+              ],
+              "width": 10,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "backgroundColor": "#3FD3F1",
+                "height": "500%",
+                "width": 2,
+                "zIndex": 2,
+              }
+            }
+          />
+        </View>
+      </View>
+      <Text
+        style={
+          {
+            "fontFamily": "Poppins-Light",
+            "fontSize": 14,
+            "marginBottom": 40,
+          }
+        }
+      >
+        Line 1
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "marginVertical": 10,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "backgroundColor": "#3FD3F1",
+            "borderRadius": 50,
+            "height": 25,
+            "marginBottom": 40,
+            "marginRight": 10,
+            "position": "relative",
+            "width": 25,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "height": "50%",
+              "left": "50%",
+              "position": "absolute",
+              "top": "100%",
+              "transform": [
+                {
+                  "translateX": -5,
+                },
+              ],
+              "width": 10,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "backgroundColor": "#3FD3F1",
+                "height": "500%",
+                "width": 2,
+                "zIndex": 2,
+              }
+            }
+          />
+        </View>
+      </View>
+      <Text
+        style={
+          {
+            "fontFamily": "Poppins-Light",
+            "fontSize": 14,
+            "marginBottom": 40,
+          }
+        }
+      >
+        Line 2
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "marginVertical": 10,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "backgroundColor": "#3FD3F1",
+            "borderRadius": 50,
+            "height": 25,
+            "marginBottom": 40,
+            "marginRight": 10,
+            "position": "relative",
+            "width": 25,
+          }
+        }
+      />
+      <Text
+        style={
+          {
+            "fontFamily": "Poppins-Light",
+            "fontSize": 14,
+            "marginBottom": 40,
+          }
+        }
+      >
+        Line 3
+      </Text>
+    </View>
+  </View>
+</View>
+`;

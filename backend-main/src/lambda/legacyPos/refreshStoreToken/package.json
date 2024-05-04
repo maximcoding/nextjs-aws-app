@@ -1,0 +1,15 @@
+{
+  "name": "@lambda/refresh-store-token",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@layers/crypto-utils": "src/layers/*",
+    "@utils/prisma": "src/utils/*",
+    "@utils/s3-client": "@utils/s3-client",
+    "@utils/ssm-provider": "src/utils/*"
+  }
+}

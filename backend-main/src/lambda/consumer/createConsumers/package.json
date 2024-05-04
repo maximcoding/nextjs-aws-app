@@ -1,0 +1,9 @@
+{
+  "name": "@lambda/create-consumer",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/prisma": "src/utils/*",
+    "@utils/consumer-helpers": "src/utils/*"
+  }
+}

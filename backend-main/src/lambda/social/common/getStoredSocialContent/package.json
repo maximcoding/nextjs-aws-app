@@ -1,0 +1,12 @@
+{
+  "name": "@lambda/get-stored-social-content",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/prisma": "src/utils/*"
+  },
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch"
+  }
+}

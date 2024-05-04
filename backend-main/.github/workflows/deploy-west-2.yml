@@ -1,0 +1,10 @@
+name: deploy-west-2
+on:
+  workflow_dispatch: {}
+jobs:
+  deploy-west-2:
+    uses: ./.github/workflows/reusable-deploy.yml
+    with:
+      AWS_REGION: "us-west-2"
+      ENV: "DEV_WEST_2"
+    secrets: inherit

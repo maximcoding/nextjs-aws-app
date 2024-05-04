@@ -1,0 +1,249 @@
+{
+  "availability-zones:account=047519079025:region=us-west-2": [
+    "us-west-2a",
+    "us-west-2b",
+    "us-west-2c",
+    "us-west-2d"
+  ],
+  "hosted-zone:account=047519079025:domainName=rulrr.io:region=us-west-2": {
+    "Id": "/hostedzone/Z043070314NTPOWWTLQ2Y",
+    "Name": "rulrr.io."
+  },
+  "availability-zones:account=047519079025:region=us-west-1": [
+    "us-west-1a",
+    "us-west-1c"
+  ],
+  "hosted-zone:account=047519079025:domainName=rulrr.com:region=us-west-1": {
+    "Id": "/hostedzone/Z09615783O23N565ADBTV",
+    "Name": "rulrr.com."
+  },
+  "availability-zones:account=047519079025:region=eu-central-1": [
+    "eu-central-1a",
+    "eu-central-1b",
+    "eu-central-1c",
+    "eu-central-1d"
+  ],
+  "hosted-zone:account=047519079025:domainName=rulrr.io:region=eu-central-1": {
+    "Id": "/hostedzone/Z043070314NTPOWWTLQ2Y",
+    "Name": "rulrr.io."
+  },
+  "ssm:account=047519079025:parameterName=MainDomainOutput:region=eu-central-1": "rulrr.io",
+  "ssm:account=047519079025:parameterName=RestApiCertificateArnOutput:region=eu-central-1": "arn:aws:acm:us-east-1:047519079025:certificate/7f8df053-790b-4bcc-918d-6cb82aa40683",
+  "ssm:account=047519079025:parameterName=GraphqlApiCertificateArnOutput:region=eu-central-1": "arn:aws:acm:us-east-1:047519079025:certificate/7f8df053-790b-4bcc-918d-6cb82aa40683",
+  "ssm:account=047519079025:parameterName=AuthFrontendDomainUrlOutput:region=eu-central-1": "connect.dev-eu.rulrr.io",
+  "ssm:account=047519079025:parameterName=AuthFrontendCertificateArnOutput:region=eu-central-1": "arn:aws:acm:us-east-1:047519079025:certificate/7f8df053-790b-4bcc-918d-6cb82aa40683",
+  "ssm:account=047519079025:parameterName=usersDatabaseUrl:region=eu-central-1": "mongodb+srv://awsUser:VEhsXGNPt0mdNufJ@cluster0.wz6cncw.mongodb.net/UsersDatabase?authSource=admin&retryWrites=true&w=majority",
+  "ssm:account=047519079025:parameterName=prismaPrimarySecurityGroupId:region=eu-central-1": "sg-0dac61246c98ae002",
+  "ssm:account=047519079025:parameterName=defaultAllOutboundSecurityGroupId:region=eu-central-1": "sg-04160a656b4c02594",
+  "ssm:account=047519079025:parameterName=mainVpcId:region=eu-central-1": "vpc-06e707880d3735146",
+  "vpc-provider:account=047519079025:filter.vpc-id=vpc-06e707880d3735146:region=eu-central-1:returnAsymmetricSubnets=true": {
+    "vpcId": "vpc-06e707880d3735146",
+    "vpcCidrBlock": "10.0.0.0/16",
+    "availabilityZones": [],
+    "subnetGroups": [
+      {
+        "name": "MainPrivateWithNat",
+        "type": "Private",
+        "subnets": [
+          {
+            "subnetId": "subnet-051d5ea12332167ce",
+            "cidr": "10.0.128.0/18",
+            "availabilityZone": "eu-central-1a",
+            "routeTableId": "rtb-043201a57b757cec6"
+          },
+          {
+            "subnetId": "subnet-01b2fbe10f702adcd",
+            "cidr": "10.0.192.0/18",
+            "availabilityZone": "eu-central-1b",
+            "routeTableId": "rtb-0ec81dcb58ca61e36"
+          }
+        ]
+      },
+      {
+        "name": "MainPublic",
+        "type": "Public",
+        "subnets": [
+          {
+            "subnetId": "subnet-091d954917ca2c2ea",
+            "cidr": "10.0.0.0/18",
+            "availabilityZone": "eu-central-1a",
+            "routeTableId": "rtb-01a38123b1277559a"
+          },
+          {
+            "subnetId": "subnet-0189ca0417ac7b45e",
+            "cidr": "10.0.64.0/18",
+            "availabilityZone": "eu-central-1b",
+            "routeTableId": "rtb-05ca751c9af0ab605"
+          }
+        ]
+      }
+    ]
+  },
+  "ssm:account=047519079025:parameterName=MainDomainOutput:region=us-west-1": "rulrr.com",
+  "ssm:account=047519079025:parameterName=RestApiCertificateArnOutput:region=us-west-1": "arn:aws:acm:us-east-1:047519079025:certificate/b59d226f-f585-4091-a3da-c72236ba6305",
+  "ssm:account=047519079025:parameterName=GraphqlApiCertificateArnOutput:region=us-west-1": "arn:aws:acm:us-east-1:047519079025:certificate/b59d226f-f585-4091-a3da-c72236ba6305",
+  "ssm:account=047519079025:parameterName=AuthFrontendDomainUrlOutput:region=us-west-1": "connect.rulrr.com",
+  "ssm:account=047519079025:parameterName=AuthFrontendCertificateArnOutput:region=us-west-1": "arn:aws:acm:us-east-1:047519079025:certificate/b59d226f-f585-4091-a3da-c72236ba6305",
+  "ssm:account=047519079025:parameterName=AuthCertificateArnOutput:region=us-west-1": "arn:aws:acm:us-east-1:047519079025:certificate/b59d226f-f585-4091-a3da-c72236ba6305",
+  "ssm:account=047519079025:parameterName=usersDatabaseUrl:region=us-west-1": "mongodb+srv://G6ZdZMvKjNV04775:rVapiczitkaNXBwH@rulrr.tx17b.mongodb.net/UsersDatabase?authSource=admin&retryWrites=true&w=majority",
+  "ssm:account=047519079025:parameterName=MainDomainOutput:region=us-west-2": "rulrr.io",
+  "ssm:account=047519079025:parameterName=RestApiCertificateArnOutput:region=us-west-2": "arn:aws:acm:us-east-1:047519079025:certificate/1c0c04a6-60f5-47d0-855f-802917dc1c14",
+  "ssm:account=047519079025:parameterName=GraphqlApiCertificateArnOutput:region=us-west-2": "arn:aws:acm:us-east-1:047519079025:certificate/1c0c04a6-60f5-47d0-855f-802917dc1c14",
+  "ssm:account=047519079025:parameterName=AuthFrontendDomainUrlOutput:region=us-west-2": "connect.rulrr.io",
+  "ssm:account=047519079025:parameterName=AuthFrontendCertificateArnOutput:region=us-west-2": "arn:aws:acm:us-east-1:047519079025:certificate/1c0c04a6-60f5-47d0-855f-802917dc1c14",
+  "ssm:account=047519079025:parameterName=mainVpcId:region=us-west-2": "vpc-02d8e705f8ccfcc49",
+  "ssm:account=047519079025:parameterName=prismaPrimarySecurityGroupId:region=us-west-2": "sg-0b1731a85b7fb802f",
+  "ssm:account=047519079025:parameterName=defaultAllOutboundSecurityGroupId:region=us-west-2": "sg-0dea6b1eedd579db6",
+  "vpc-provider:account=047519079025:filter.vpc-id=vpc-02d8e705f8ccfcc49:region=us-west-2:returnAsymmetricSubnets=true": {
+    "vpcId": "vpc-02d8e705f8ccfcc49",
+    "vpcCidrBlock": "10.0.0.0/16",
+    "availabilityZones": [],
+    "subnetGroups": [
+      {
+        "name": "MainPrivateWithNat",
+        "type": "Private",
+        "subnets": [
+          {
+            "subnetId": "subnet-059737163cacc50ac",
+            "cidr": "10.0.128.0/18",
+            "availabilityZone": "us-west-2a",
+            "routeTableId": "rtb-0bed073c4b0a48c5f"
+          },
+          {
+            "subnetId": "subnet-0a26c8c4863198e6d",
+            "cidr": "10.0.192.0/18",
+            "availabilityZone": "us-west-2b",
+            "routeTableId": "rtb-07a429106debbe364"
+          }
+        ]
+      },
+      {
+        "name": "MainPublic",
+        "type": "Public",
+        "subnets": [
+          {
+            "subnetId": "subnet-0f1464ed695877b32",
+            "cidr": "10.0.0.0/18",
+            "availabilityZone": "us-west-2a",
+            "routeTableId": "rtb-0530f0a00aa2019b5"
+          },
+          {
+            "subnetId": "subnet-040d72d73292b64ad",
+            "cidr": "10.0.64.0/18",
+            "availabilityZone": "us-west-2b",
+            "routeTableId": "rtb-01964ee0bc4eaab1d"
+          }
+        ]
+      }
+    ]
+  },
+  "ssm:account=047519079025:parameterName=mainVpcId:region=us-west-1": "vpc-08b7f45435c8922e3",
+  "ssm:account=047519079025:parameterName=prismaPrimarySecurityGroupId:region=us-west-1": "sg-0c8a164fd278ba2ba",
+  "ssm:account=047519079025:parameterName=defaultAllOutboundSecurityGroupId:region=us-west-1": "sg-0b8e7ebbb21dc6f15",
+  "vpc-provider:account=047519079025:filter.vpc-id=vpc-08b7f45435c8922e3:region=us-west-1:returnAsymmetricSubnets=true": {
+    "vpcId": "vpc-08b7f45435c8922e3",
+    "vpcCidrBlock": "10.0.0.0/16",
+    "availabilityZones": [],
+    "subnetGroups": [
+      {
+        "name": "MainPublic",
+        "type": "Public",
+        "subnets": [
+          {
+            "subnetId": "subnet-052433bd87fc3be7a",
+            "cidr": "10.0.0.0/18",
+            "availabilityZone": "us-west-1a",
+            "routeTableId": "rtb-06c685a6d6233ac58"
+          },
+          {
+            "subnetId": "subnet-02d95e5de6e7338e2",
+            "cidr": "10.0.64.0/18",
+            "availabilityZone": "us-west-1c",
+            "routeTableId": "rtb-0729264fc160bc983"
+          }
+        ]
+      },
+      {
+        "name": "MainPrivateWithNat",
+        "type": "Private",
+        "subnets": [
+          {
+            "subnetId": "subnet-057791671bff06b01",
+            "cidr": "10.0.128.0/18",
+            "availabilityZone": "us-west-1a",
+            "routeTableId": "rtb-02a19d6a82cd7498f"
+          },
+          {
+            "subnetId": "subnet-005b44b0b512dfee4",
+            "cidr": "10.0.192.0/18",
+            "availabilityZone": "us-west-1c",
+            "routeTableId": "rtb-0855f11a55cb259ef"
+          }
+        ]
+      }
+    ]
+  },
+  "availability-zones:account=047519079025:region=us-east-1": [
+    "us-east-1a",
+    "us-east-1b",
+    "us-east-1c",
+    "us-east-1d",
+    "us-east-1e",
+    "us-east-1f"
+  ],
+  "hosted-zone:account=047519079025:domainName=rulrr.io:region=us-east-1": {
+    "Id": "/hostedzone/Z043070314NTPOWWTLQ2Y",
+    "Name": "rulrr.io."
+  },
+  "ssm:account=047519079025:parameterName=MainDomainOutput:region=us-east-1": "rulrr.io",
+  "ssm:account=047519079025:parameterName=RestApiCertificateArnOutput:region=us-east-1": "arn:aws:acm:us-east-1:047519079025:certificate/ec45e7b7-8d0e-4c6c-8951-f1a203274859",
+  "ssm:account=047519079025:parameterName=GraphqlApiCertificateArnOutput:region=us-east-1": "arn:aws:acm:us-east-1:047519079025:certificate/ec45e7b7-8d0e-4c6c-8951-f1a203274859",
+  "ssm:account=047519079025:parameterName=AuthFrontendDomainUrlOutput:region=us-east-1": "connect.dev.rulrr.io",
+  "ssm:account=047519079025:parameterName=AuthFrontendCertificateArnOutput:region=us-east-1": "arn:aws:acm:us-east-1:047519079025:certificate/ec45e7b7-8d0e-4c6c-8951-f1a203274859",
+  "ssm:account=047519079025:parameterName=mainVpcId:region=us-east-1": "vpc-042455b41faf9e9b7",
+  "ssm:account=047519079025:parameterName=prismaPrimarySecurityGroupId:region=us-east-1": "sg-09fc4cb678ef92b74",
+  "ssm:account=047519079025:parameterName=defaultAllOutboundSecurityGroupId:region=us-east-1": "sg-017b1243c89239b2e",
+  "vpc-provider:account=047519079025:filter.vpc-id=vpc-042455b41faf9e9b7:region=us-east-1:returnAsymmetricSubnets=true": {
+    "vpcId": "vpc-042455b41faf9e9b7",
+    "vpcCidrBlock": "10.0.0.0/16",
+    "availabilityZones": [],
+    "subnetGroups": [
+      {
+        "name": "MainPublic",
+        "type": "Public",
+        "subnets": [
+          {
+            "subnetId": "subnet-004e51a935fdf3348",
+            "cidr": "10.0.0.0/18",
+            "availabilityZone": "us-east-1a",
+            "routeTableId": "rtb-02c03ad1f297c9177"
+          },
+          {
+            "subnetId": "subnet-04f43899cf52f4b55",
+            "cidr": "10.0.64.0/18",
+            "availabilityZone": "us-east-1b",
+            "routeTableId": "rtb-040b3b4e06261c2f7"
+          }
+        ]
+      },
+      {
+        "name": "MainPrivateWithNat",
+        "type": "Private",
+        "subnets": [
+          {
+            "subnetId": "subnet-0593cb8d8e53872ba",
+            "cidr": "10.0.128.0/18",
+            "availabilityZone": "us-east-1a",
+            "routeTableId": "rtb-0430afc40ea68a734"
+          },
+          {
+            "subnetId": "subnet-0753bf2057203bffd",
+            "cidr": "10.0.192.0/18",
+            "availabilityZone": "us-east-1b",
+            "routeTableId": "rtb-08c6f057f5ef04718"
+          }
+        ]
+      }
+    ]
+  }
+}

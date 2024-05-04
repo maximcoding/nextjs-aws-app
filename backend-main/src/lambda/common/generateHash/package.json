@@ -1,0 +1,12 @@
+{
+  "name": "@lambda/generate-hash",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@layers/crypto-utils": "src/layers/*"
+  }
+}

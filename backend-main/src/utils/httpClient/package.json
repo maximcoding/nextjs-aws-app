@@ -1,0 +1,14 @@
+{
+  "name": "@utils/http-client",
+  "main": "index.ts",
+  "types": "index.ts",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "axios": "^0.27.2"
+  }
+}

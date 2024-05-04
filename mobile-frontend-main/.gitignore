@@ -1,0 +1,27 @@
+node_modules/
+.expo/
+dist/
+npm-debug.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
+.idea
+
+# prebuilds
+android
+ios
+
+# e2e
+artifacts
+
+# macOS
+.DS_Store
+
+*.log
+
+.env
+.env-*

@@ -1,0 +1,12 @@
+{
+  "name": "@lambda/get-new-consumers-for-store",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/prisma": "*"
+  },
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch"
+  }
+}

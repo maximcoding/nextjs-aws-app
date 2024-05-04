@@ -1,0 +1,12 @@
+{
+  "name": "@lambda/get-stripe-budget-option",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/stripe-client": "src/utils/*"
+  },
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  }
+}

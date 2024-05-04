@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/get-facebook-page-posts",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/facebook-client": "src/utils/*"
+  }
+}

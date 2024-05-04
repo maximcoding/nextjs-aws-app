@@ -1,0 +1,13 @@
+{
+  "name": "@lambda/create-user",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/telemetry": "src/utils/*",
+    "@utils/prisma": "src/utils/*"
+  }
+}

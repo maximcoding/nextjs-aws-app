@@ -1,0 +1,13 @@
+{
+  "name": "@lambda/get-group-statistics",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --fix --ext .ts"
+  },
+  "dependencies": {
+    "@utils/prisma": "*",
+    "@utils/dynamo-db-client": "*"
+  }
+}

@@ -1,0 +1,35 @@
+version: '3.9'
+
+services:
+  mongo-setup:
+    container_name: mongo-setup
+    image: mongo:5.0.13
+    restart: on-failure
+    networks:
+      default:
+    volumes:
+      - ./test/mongoUtils:/mongoUtils
+    entrypoint: [ '/mongoUtils/setup.sh' ]
+    depends_on:
+      - mongo
+  mongo:
+    container_name: integration-tests-prisma
+    build:
+      dockerfile: Dockerfile
+      context: .
+    restart: always
+    ports:
+      - 27017:27017
+    environment:
+      MONGO_INITDB_DATABASE: tests
+      MONGO_INITDB_ROOT_USERNAME: prisma
+      MONGO_INITDB_ROOT_PASSWORD: prisma
+    command: --config /mongoUtils/mongod.conf --replSet rs0 --setParameter maxTransactionLockRequestTimeoutMillis=50
+    volumes:
+      - ./test/mongoUtils:/mongoUtils
+  dynamoDb:
+    container_name: integration-tests-dynamo-db
+    image: amazon/dynamodb-local:1.20.0
+    restart: always
+    ports:
+      - 8000:8000

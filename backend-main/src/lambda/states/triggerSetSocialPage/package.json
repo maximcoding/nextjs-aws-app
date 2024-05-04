@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/trigger-set-social-page",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/step-functions": "src/utils/*"
+  }
+}

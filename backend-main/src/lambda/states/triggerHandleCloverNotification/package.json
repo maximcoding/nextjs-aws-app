@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/trigger-handle-clover-notification",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/ssm-provider": "src/utils/*"
+  }
+}

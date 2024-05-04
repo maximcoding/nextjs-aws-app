@@ -1,0 +1,41 @@
+{
+  "testRunner": "jest",
+  "runnerConfig": "e2e/config.json",
+  "skipLegacyWorkersInjection": true,
+  "apps": {
+    "ios": {
+      "type": "ios.app",
+      "build": "E2E=true xcodebuild -workspace ios/rulrrmobilefrontend.xcworkspace -scheme rulrrmobilefrontend -configuration Release -sdk iphonesimulator -derivedDataPath ios/build/e2e",
+      "binaryPath": "ios/build/e2e/Build/Products/Release-iphonesimulator/rulrrmobilefrontend.app"
+    },
+    "android": {
+      "type": "android.apk",
+      "build": "cd android && E2E=true ./gradlew assembleRelease assembleAndroidTest -DtestBuildType=release && cd ..",
+      "binaryPath": "android/app/build/outputs/apk/release/app-release.apk"
+    }
+  },
+  "devices": {
+    "simulator": {
+      "type": "ios.simulator",
+      "device": {
+        "type": "iPhone 11"
+      }
+    },
+    "emulator": {
+      "type": "android.emulator",
+      "device": {
+        "avdName": "Pixel_API_31"
+      }
+    }
+  },
+  "configurations": {
+    "ios": {
+      "device": "simulator",
+      "app": "ios"
+    },
+    "android": {
+      "device": "emulator",
+      "app": "android"
+    }
+  }
+}

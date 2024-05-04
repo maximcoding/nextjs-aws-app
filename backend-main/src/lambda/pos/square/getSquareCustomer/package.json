@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/get-square-customer",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/square-client": "src/utils/*"
+  }
+}

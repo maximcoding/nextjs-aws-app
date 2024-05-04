@@ -1,0 +1,8 @@
+{
+  "name": "@lambda/save-consumers-pos-data",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@utils/dynamo-db-client": "src/utils/*"
+  }
+}

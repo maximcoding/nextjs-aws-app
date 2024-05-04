@@ -1,0 +1,5 @@
+{
+  "name": "@lambda/trigger-handle-stripe-notification",
+  "private": true,
+  "version": "1.0.0"
+}
