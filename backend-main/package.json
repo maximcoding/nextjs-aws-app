@@ -45,8 +45,8 @@
   },
   "dependencies": {
     "@aws-cdk/aws-amplify-alpha": "^2.72.1-alpha.0",
-    "@aws-sdk/client-s3": "^3.331.0",
-    "@aws-sdk/client-sfn": "^3.229.0",
+    "@aws-sdk/client-s3": "^3.1027.0",
+    "@aws-sdk/client-sfn": "^3.1027.0",
     "@aws-sdk/s3-request-presigner": "^3.331.0",
     "@types/glob": "^8.0.0",
     "aws-cdk-lib": "2.72.1",
