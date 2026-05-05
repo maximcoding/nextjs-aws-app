@@ -9,6 +9,6 @@
     "lint:fix": "eslint . --fix --ext .ts"
   },
   "dependencies": {
-    "square": "^25.1.0"
+    "square": "^44.0.1"
   }
 }
