@@ -9,7 +9,7 @@
     "lint:fix": "eslint . --fix --ext .ts"
   },
   "dependencies": {
-    "@googlemaps/google-maps-services-js": "^3.3.27",
+    "@googlemaps/google-maps-services-js": "^3.4.2",
     "@utils/ssm-provider": "src/utils/*"
   }
 }
